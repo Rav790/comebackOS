@@ -8,19 +8,19 @@ A full-stack Progressive Web App built for college students preparing for tech p
 
 ## ✨ Features
 
-| Feature | Description |
-|---------|-------------|
-| 🎯 **Dashboard** | Daily progress, streak counter, mood check-in, quick stats |
-| 📅 **Daily Routine** | Timeline-based task system with categories, priorities, XP rewards |
-| 🍅 **Pomodoro Timer** | 25/5, 45/10, Deep Work modes with fullscreen focus mode |
-| 💡 **DSA Tracker** | LeetCode problem log, topic progress, daily streak |
-| ⚡ **Dev Tracker** | Skill progress bars, project milestones, GitHub links |
-| 🔥 **Habit Tracker** | Daily habits with GitHub-style heatmap, streak tracking |
-| 📊 **Analytics** | Recharts graphs: study hours, habits, DSA activity |
-| 📝 **Journal** | Daily reflection, mood tracker, gratitude log |
-| 🏆 **Achievements** | XP system, 11 badges, 7-level progression |
-| 🔔 **Notifications** | Browser push notifications for daily reminders |
-| 📱 **PWA** | Installable on Android, works offline |
+| Feature               | Description                                                        |
+| --------------------- | ------------------------------------------------------------------ |
+| 🎯 **Dashboard**      | Daily progress, streak counter, mood check-in, quick stats         |
+| 📅 **Daily Routine**  | Timeline-based task system with categories, priorities, XP rewards |
+| 🍅 **Pomodoro Timer** | 25/5, 45/10, Deep Work modes with fullscreen focus mode            |
+| 💡 **DSA Tracker**    | LeetCode problem log, topic progress, daily streak                 |
+| ⚡ **Dev Tracker**    | Skill progress bars, project milestones, GitHub links              |
+| 🔥 **Habit Tracker**  | Daily habits with GitHub-style heatmap, streak tracking            |
+| 📊 **Analytics**      | Recharts graphs: study hours, habits, DSA activity                 |
+| 📝 **Journal**        | Daily reflection, mood tracker, gratitude log                      |
+| 🏆 **Achievements**   | XP system, 11 badges, 7-level progression                          |
+| 🔔 **Notifications**  | Browser push notifications for daily reminders                     |
+| 📱 **PWA**            | Installable on Android, works offline                              |
 
 ---
 
@@ -39,6 +39,7 @@ A full-stack Progressive Web App built for college students preparing for tech p
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Node.js 18+ and npm
 
 ### Installation
@@ -82,11 +83,13 @@ The app will appear on your home screen and work offline!
 ## 🔔 Push Notifications
 
 To enable notifications:
+
 1. Open the app → Settings
 2. Toggle "Daily Reminders"
 3. Allow notifications when prompted
 
 For **production Web Push** (notifications even when app is closed):
+
 1. Generate VAPID keys: `npx web-push generate-vapid-keys`
 2. Add them to `server/.env`:
    ```
@@ -99,26 +102,33 @@ For **production Web Push** (notifications even when app is closed):
 
 ## 🌐 Deployment
 
-### Frontend (Vercel/Netlify)
+### Vercel Frontend Deploy
 
-```bash
-npm run build
-# Upload the dist/ folder to Vercel/Netlify
-```
+This repo is ready for Vercel as a Vite single-page app.
 
-Or with Vercel CLI:
-```bash
-npx vercel --prod
-```
+1. Push the latest code to GitHub.
+2. Open Vercel and choose **New Project**.
+3. Import the GitHub repo `Rav790/comebackOS`.
+4. Keep the framework preset as **Vite**.
+5. Use these settings:
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+6. Deploy the project.
+7. If you use deep links like `/journal` or `/settings`, the included `vercel.json` handles SPA routing.
 
-### Backend (Railway/Render)
+### Backend (Optional)
+
+The app currently works without the backend because state is stored locally in IndexedDB and Zustand persistence.
+
+If you want the Express API live for future sync features, deploy `server/` separately on Render, Railway, Fly.io, or a similar Node host:
 
 ```bash
 cd server
 npm install
-# Set PORT environment variable
 npm start
 ```
+
+Set `CORS_ORIGIN` to your Vercel domain after the frontend is live.
 
 ---
 
@@ -178,4 +188,4 @@ comeback/
 
 ---
 
-*"The comeback is always stronger than the setback."* — ComebackOS
+_"The comeback is always stronger than the setback."_ — ComebackOS
